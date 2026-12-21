@@ -92,8 +92,8 @@ class Panel final:public Component,private Timer {
     String val(int id){
         float f=p.value(id);
         switch(id){
-            case P::Tune:return String(f,2)+" st";
-            case P::Shape:return f==0?"Model":String(f<0?"Saw ":"Pulse ")+String(roundToInt(std::abs(f)*100));
+            case P::Tune:return String(std::abs(f)<.005f?0.f:f,2)+" st";
+            case P::Shape:return std::abs(f)<.0005f?"Model":String(f<0?"Saw ":"Pulse ")+String(roundToInt(std::abs(f)*100));
             case P::Pink:return f<.01f?"White":f>.99f?"Pink":String(roundToInt(f*100));
             case P::LfoHz:return String(f,2)+" Hz";
             case P::Tempo:return String(p.value(P::Sync)>.5f?p.shownTempo.load():f,1);

@@ -64,7 +64,7 @@ jobs:
           path: |
             BH_3/BH_3-1.2-macOS-Universal.zip
             BH_3/build-mac/checks/Processor.txt
-            BH_3/build-mac/checks/editor.png
+            BH_3/build-mac/checks/*.png
             BH_3/build-mac/checks-intel/Intel.txt
             auval.txt
           if-no-files-found: warn
