@@ -4,36 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#09090b">
-<title>BH_3 | Free bass synthesizer for Windows · Brainhertz Productions</title>
-<meta name="description" content="Play BH_3 as a VST3 or standalone bass synth on Windows. Explore 134 sounds and stereo effects, then program slides and accents. Download the instrument and manual free.">
+<title>BH_3 | Free bass synthesizer for Windows and Mac · Brainhertz Productions</title>
+<meta name="description" content="Play BH_3 as a VST3 or standalone bass synth on Windows or try the Mac preview with Audio Unit support. Explore 134 sounds and stereo effects, then program slides and accents. Download the instrument and manual free.">
 <link rel="canonical" href="https://brainhertzproductions.com/bh3/">
 <meta property="og:title" content="BH_3 — Free touch bass synthesizer">
 <meta property="og:image" content="https://brainhertzproductions.com/bh3/editor.png">
-<meta property="og:description" content="A bass synth with 134 sounds, a 32-step sequencer and two effects slots. Free VST3 and standalone for Windows.">
+<meta property="og:description" content="A bass synth with 134 sounds, a 32-step sequencer and two effects slots. Free on Windows and available as a Mac preview.">
 <meta property="og:url" content="https://brainhertzproductions.com/bh3/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%2309090b'/%3E%3Cpath fill='%23ff3047' d='M8 6h22l-3 24H5l1-5h16l.5-5H10l.5-5H23l.5-4H7z'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="bh3.css">
 <script defer src="bh3.js"></script>
 </head>
 <body>
-<header><div class="wrap bar"><a href="/" class="brand" aria-label="Brainhertz Productions home"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true"><path d="M1 16H6L9 6L13 27L18 2L22 30L27 8L30 21L33 16H38" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg><span>BRAINHERTZ<small>PRODUCTIONS</small></span></a><nav><a href="#setup">Setup</a><a href="BH_3-Manual.pdf">Manual <span>PDF</span></a></nav></div></header>
+<header><div class="wrap bar"><a href="/" class="brand" aria-label="Brainhertz Productions home"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true"><path d="M1 16H6L9 6L13 27L18 2L22 30L27 8L30 21L33 16H38" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg><span>BRAINHERTZ<small>PRODUCTIONS</small></span></a><nav><a href="#setup">Setup</a><a href="#downloads">Manuals</a></nav></div></header>
 <main>
 <div class="stage">
 <svg id="field" viewBox="0 0 1600 480" preserveAspectRatio="none" aria-hidden="true"></svg>
 <section class="wrap hero">
 <div class="intro">
-<div class="eyebrow">Touch bass synthesizer</div>
+<div class="eyebrow">Free touch bass synthesizer</div>
 <h1><svg viewBox="0 0 142 37" role="img" aria-label="BH_3"><title>BH_3</title>
 <g transform="translate(5 .5) skewX(-7.5)" fill-rule="evenodd">
 <path fill="#fff" d="M4 0H28Q32 0 32 4V14L27 17L32 20V32Q32 36 28 36H4Q0 36 0 32V4Q0 0 4 0ZM9 7V14H23V7ZM9 21V29H23V21ZM37 0H46V14H60V0H69V36H60V22H46V36H37Z"/>
 <path class="red" d="M74 29H100V36H74ZM105 0H136V36H105V29H127V21H110V14H127V7H105Z"/>
 </g></svg></h1>
 <p class="lead">Write a bassline in 32 steps. Slide between notes, punch in accents and sweep the filter with the XY pad.</p>
-<div class="actions">
-<a class="download" href="BH_3-1.2-Windows-x64.zip" download><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Free download</a>
-<a href="BH_3-Manual.pdf" class="manual">User manual <span>PDF</span></a>
+<div class="actions" id="downloads">
+<div class="platform">
+<a class="download" href="BH_3-1.2-Windows-x64.zip" download aria-label="Download free for Windows x64"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Windows</a>
+<span class="flavour">x64 · VST3 + app</span>
+<a href="BH_3-Manual.pdf" class="manual">Windows manual <span>PDF</span></a>
 </div>
-<p class="meta">Windows x64 &nbsp;·&nbsp; VST3 + standalone &nbsp;·&nbsp; 6.2 MB</p>
+<div class="platform">
+<a class="download mac" href="BH_3-1.2-macOS-Universal.zip" download aria-label="Download free Mac preview" aria-describedby="mac-note"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Mac preview</a>
+<span class="flavour">Universal · AU + VST3 + app</span>
+<a href="BH_3-Manual-Mac.pdf" class="manual">Mac manual <span>PDF</span></a>
+</div>
+</div>
+<p id="mac-note"><strong>Mac preview</strong> for Apple silicon and Intel. This build has no Apple Developer ID signature or notarization. macOS may block the app or plug-ins.</p>
 </div>
 <figure>
 <a id="screen" href="editor.png" aria-label="Enlarge the BH_3 editor"><img id="panel" src="editor.png" width="1060" height="702" alt="BH_3 voice controls, two rows of accent and slide switches, step sequencer and keyboard" fetchpriority="high"></a>
@@ -44,15 +52,16 @@
 </div>
 <section id="setup" class="wrap setup">
 <div><div class="eyebrow">BH_3 &nbsp; / &nbsp; 1.2.0</div><h2>Play your first pattern</h2>
-<p>Extract the ZIP to a folder you can write to. It includes both Windows builds, an eight-bar Ableton set, 29 presets and the illustrated manual.</p>
-<p class="note">The builds are unsigned. <a href="BH_3-1.2-Windows-x64.sha256" download>Download SHA-256 checksum</a></p></div>
+<p>Extract the ZIP to a folder you can write to. Each download includes a standalone app, plug-ins, an eight-bar Ableton set, 29 presets and an illustrated manual.</p>
+<p class="note">The Windows build is unsigned. The Mac preview is ad hoc signed. <a href="https://support.apple.com/en-us/102445">Apple’s app safety guide</a></p><p class="note">SHA-256 checksums &nbsp; <a href="BH_3-1.2-Windows-x64.sha256" download>Windows</a> &nbsp; <a href="BH_3-1.2-macOS-Universal.sha256" download>Mac</a></p></div>
 <div class="steps">
-<details open><summary>Standalone</summary><p>Launch <b>BH_3.exe</b> and choose your speakers or headphones in the audio settings. Turn the volume down, then press <b>Play</b> for the built-in sequence. Click the keys to play over it.</p></details>
-<details><summary>Ableton Live and VST3</summary><p>Close your DAW. Copy the entire <b>BH_3.vst3</b> folder into <code>C:\Program Files\Common Files\VST3</code>. Reopen your DAW and rescan VST3 plug-ins. In Live, search for <b>BH_3</b> under Plug-ins and drag it to a MIDI track.</p><p>For the included Live 12 set, open <b>BH_3 Play.als</b> and press Space. Keep the internal sequencer stopped for clip playback.</p></details>
+<details open><summary>Standalone</summary><p>Launch <b>BH_3.exe</b> on Windows or <b>BH_3.app</b> on Mac. Choose your speakers or headphones in the audio settings. Turn the volume down, then press <b>Play</b> for the built-in sequence. Click the keys to play over it.</p></details>
+<details><summary>Ableton Live · Windows and Mac</summary><p>Close your DAW. Copy the entire <b>BH_3.vst3</b> bundle into the folder for your platform.</p><p>Windows<br><code>C:\Program Files\Common Files\VST3</code></p><p>Mac<br><code>~/Library/Audio/Plug-Ins/VST3</code></p><p>Reopen your DAW and rescan VST3 plug-ins. In Live, search for <b>BH_3</b> under Plug-ins and drag it to a MIDI track.</p><p>For the included Live 12 set, open <b>BH_3 Play.als</b> and press Space. Keep the internal sequencer stopped for clip playback.</p></details>
+<details><summary>Logic Pro · Mac</summary><p>Quit Logic. In Finder, choose Go to Folder and open <code>~/Library/Audio/Plug-Ins/Components</code>. Copy <b>BH_3.component</b> there. Reopen Logic and add a software instrument track. Choose BH_3 under AU Instruments, Brainhertz.</p></details>
 <details><summary>Banks, presets and patterns</summary><p>Click the sound name to browse 134 tones. Bank A covers acid, B bass, C leads and D effects. Choose <b>Presets</b>, then <b>Folder...</b> and select the extracted <b>Presets</b> folder. Try D07 for a short right-channel echo.</p><p><b>Save</b> stores your sound and effects. Choose <b>Sound + patterns</b> for a snapshot that also restores all 64 pattern slots.</p></details>
-<details><summary>About the instrument</summary><p>BH_3 is an independent software recreation based on measurements of a Roland TB-3. It runs without the hardware. Pitch movement, effects and other details can differ from the original.</p><p>The ZIP includes the synth source, test results and GNU AGPL v3 license. For a source build, follow <b>Source/BUILD.txt</b> with <a href="https://github.com/juce-framework/JUCE/tree/8.0.8">JUCE 8.0.8</a>.</p><p>Brainhertz Productions is independent of Roland. No endorsement is implied.</p></details>
+<details><summary>About the instrument</summary><p>BH_3 is an independent software recreation based on measurements of a Roland TB-3. It runs without the hardware. Pitch movement, effects and other details can differ from the original.</p><p>The ZIP includes the synth source, test results and GNU AGPL v3 license. For a source build, see <b>Source/BUILD.txt</b> on Windows or <b>build-mac.sh</b> on Mac. Both use <a href="https://github.com/juce-framework/JUCE/tree/8.0.8">JUCE 8.0.8</a>.</p><p>Brainhertz Productions is independent of Roland. No endorsement is implied.</p></details>
 </div></section>
 </main>
-<footer class="wrap"><a href="/#plugins">Brainhertz Productions</a><span>BH_3 &nbsp; / &nbsp; v1.2.0</span><a href="BH_3-Manual.pdf">Manual PDF</a></footer>
+<footer class="wrap"><a href="/#plugins">Brainhertz Productions</a><span>BH_3 &nbsp; / &nbsp; v1.2.0</span><a href="#downloads">Downloads</a></footer>
 <dialog aria-label="Enlarged BH_3 interface"><button type="button" aria-label="Close enlarged view">Close</button><img alt="Enlarged BH_3 editor"></dialog>
 </body></html>
