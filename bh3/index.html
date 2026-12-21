@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>BH_3 | Free bass synthesizer for Windows · Brainhertz Productions</title>
+<meta name="description" content="Play BH_3 as a VST3 or standalone bass synth on Windows. Hear its 134 sounds, explore stereo effects and program slides and accents. Download the instrument and manual free.">
+<link rel="canonical" href="https://brainhertzproductions.com/bh3/">
+<meta property="og:title" content="BH_3 — Free touch bass synthesizer">
+<meta property="og:image" content="https://brainhertzproductions.com/bh3/editor.png">
+<meta property="og:description" content="A bass synth with 134 sounds, a 32-step sequencer and two effects slots. Free VST3 and standalone for Windows.">
+<meta property="og:url" content="https://brainhertzproductions.com/bh3/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%2309090b'/%3E%3Cpath fill='%23ff3047' d='M8 6h22l-3 24H5l1-5h16l.5-5H10l.5-5H23l.5-4H7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="bh3.css">
+<script defer src="peaks.js"></script>
+<script defer src="bh3.js"></script>
+</head>
+<body>
+<header><div class="wrap bar"><a href="/" class="brand" aria-label="Brainhertz Productions home"><svg width="38" height="32" viewBox="0 0 38 32" aria-hidden="true"><path d="M1 16H6L9 6L13 27L18 2L22 30L27 8L30 21L33 16H38" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/></svg><span>BRAINHERTZ<small>PRODUCTIONS</small></span></a><nav><a href="#listen">Listen</a><a href="#setup">Setup</a><a href="BH_3-Manual.pdf">Manual <span>PDF</span></a></nav></div></header>
+<main>
+<div class="stage">
+<svg id="field" viewBox="0 0 1600 480" preserveAspectRatio="none" aria-hidden="true"></svg>
+<section class="wrap hero">
+<div class="intro">
+<div class="eyebrow">Touch bass synthesizer</div>
+<h1><svg viewBox="0 0 142 37" role="img" aria-label="BH_3"><title>BH_3</title>
+<g transform="translate(5 .5) skewX(-7.5)" fill-rule="evenodd">
+<path fill="#fff" d="M4 0H28Q32 0 32 4V14L27 17L32 20V32Q32 36 28 36H4Q0 36 0 32V4Q0 0 4 0ZM9 7V14H23V7ZM9 21V29H23V21ZM37 0H46V14H60V0H69V36H60V22H46V36H37Z"/>
+<path class="red" d="M74 29H100V36H74ZM105 0H136V36H105V29H127V21H110V14H127V7H105Z"/>
+</g></svg></h1>
+<p class="lead">Write a bassline in 32 steps. Slide between notes, punch in accents and sweep the filter with the XY pad.</p>
+<div class="actions">
+<a class="download" href="BH_3-1.2-Windows-x64.zip" download><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg>Free download</a>
+<a href="BH_3-Manual.pdf" class="manual">User manual <span>PDF</span></a>
+</div>
+<p class="meta">Windows x64 &nbsp;·&nbsp; VST3 + standalone &nbsp;·&nbsp; 6.2 MB</p>
+</div>
+<figure>
+<a id="screen" href="editor.png" aria-label="Enlarge the BH_3 editor"><img id="panel" src="editor.png" width="1060" height="702" alt="BH_3 voice controls, two rows of accent and slide switches, step sequencer and keyboard" fetchpriority="high"></a>
+<figcaption hidden id="panels"><div><button type="button" aria-pressed="true">Voice</button><button type="button" aria-pressed="false">Motion</button><button type="button" aria-pressed="false">Effects</button></div>
+<button type="button" id="zoom" aria-label="Enlarge interface"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg></button></figcaption>
+</figure>
+</section>
+</div>
+<section id="listen" class="wrap listen" aria-labelledby="audition">
+<div class="sectionrow"><h2 id="audition">Hear BH_3</h2><p>Rendered in BH_3 &nbsp; / &nbsp; Stereo</p></div>
+<div class="track">
+<button type="button" class="play" aria-label="Play Acid bass" hidden></button>
+<div class="name"><h3>Acid bass</h3><small>Saw, pulse &amp; slides</small></div>
+<audio controls preload="none" src="bass.mp3"></audio>
+<div class="wave" hidden><canvas aria-hidden="true"></canvas><input type="range" step=".01" min="0" max="21" value="0" aria-label="Seek in Acid bass"></div>
+<time>0:21</time></div>
+<div class="track">
+<button type="button" class="play" aria-label="Play Bank D and stereo FX" hidden></button>
+<div class="name"><h3>Bank D &amp; stereo FX</h3><small>Echo, sweeps &amp; chorus</small></div>
+<audio controls preload="none" src="bank-d.mp3"></audio>
+<div class="wave" hidden><canvas aria-hidden="true"></canvas><input type="range" step=".01" min="0" max="33" value="0" aria-label="Seek in Bank D and stereo FX"></div>
+<time>0:33</time></div>
+</section>
+<section id="setup" class="wrap setup">
+<div><div class="eyebrow">BH_3 &nbsp; / &nbsp; 1.2.0</div><h2>Play your first pattern</h2>
+<p>Extract the ZIP to a folder you can write to. It includes both Windows builds, an eight-bar Ableton set, 29 presets and the illustrated manual.</p>
+<p class="note">The builds are unsigned. <a href="BH_3-1.2-Windows-x64.sha256" download>Download SHA-256 checksum</a></p></div>
+<div class="steps">
+<details open><summary>Standalone</summary><p>Launch <b>BH_3.exe</b> and choose your speakers or headphones in the audio settings. Turn the volume down, then press <b>Play</b> for the built-in sequence. Click the keys to play over it.</p></details>
+<details><summary>Ableton Live and VST3</summary><p>Close your DAW. Copy the entire <b>BH_3.vst3</b> folder into <code>C:\Program Files\Common Files\VST3</code>. Reopen your DAW and rescan VST3 plug-ins. In Live, search for <b>BH_3</b> under Plug-ins and drag it to a MIDI track.</p><p>For the included Live 12 set, open <b>BH_3 Play.als</b> and press Space. Keep the internal sequencer stopped for clip playback.</p></details>
+<details><summary>Banks, presets and patterns</summary><p>Click the sound name to browse 134 tones. Bank A covers acid, B bass, C leads and D effects. Choose <b>Presets</b>, then <b>Folder...</b> and select the extracted <b>Presets</b> folder. Try D07 for a short right-channel echo.</p><p><b>Save</b> stores your sound and effects. Choose <b>Sound + patterns</b> for a snapshot that also restores all 64 pattern slots.</p></details>
+<details><summary>About the instrument</summary><p>BH_3 is an independent software recreation based on measurements of a Roland TB-3. It runs without the hardware. Pitch movement, effects and other details can differ from the original.</p><p>The ZIP includes the synth source, test results and GNU AGPL v3 license. For a source build, follow <b>Source/BUILD.txt</b> with <a href="https://github.com/juce-framework/JUCE/tree/8.0.8">JUCE 8.0.8</a>.</p><p>Brainhertz Productions is independent of Roland. No endorsement is implied.</p></details>
+</div></section>
+</main>
+<footer class="wrap"><a href="/#plugins">Brainhertz Productions</a><span>BH_3 &nbsp; / &nbsp; v1.2.0</span><a href="BH_3-Manual.pdf">Manual PDF</a></footer>
+<dialog aria-label="Enlarged BH_3 interface"><button type="button" aria-label="Close enlarged view">Close</button><img alt="Enlarged BH_3 editor"></dialog>
+</body></html>
