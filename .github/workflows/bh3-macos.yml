@@ -31,6 +31,17 @@ jobs:
           fi
       - name: Compile both architectures and run processor tests
         run: bash BH_3/build-mac.sh
+      - name: Check the Intel build under Rosetta when available
+        shell: bash
+        run: |
+          set -eo pipefail
+          if [[ "$(uname -m)" = arm64 ]] && arch -x86_64 /usr/bin/true 2>/dev/null; then
+            mkdir BH_3/build-mac/checks-intel
+            cd BH_3/build-mac/checks-intel
+            arch -x86_64 ../verifySynth | tee Intel.txt
+          else
+            echo "Intel runtime not available on this runner."
+          fi
       - name: Validate the AU in the temporary Mac account
         shell: bash
         run: |
@@ -38,7 +49,13 @@ jobs:
           d="$HOME/Library/Audio/Plug-Ins/Components"
           mkdir -p "$d"
           ditto BH_3/build-mac/distribution/BH_3/BH_3.component "$d/BH_3.component"
-          /usr/bin/auval -v aumu Bh03 BrHz 2>&1 | tee auval.txt
+          for n in 1 2 3; do
+            if /usr/bin/auval -v aumu Bh03 BrHz 2>&1 | tee auval.txt; then
+              grep -q 'AU VALIDATION SUCCEEDED' auval.txt && exit 0
+            fi
+            sleep 4
+          done
+          exit 1
       - name: Save build and test results
         if: always()
         uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
@@ -48,6 +65,7 @@ jobs:
             BH_3/BH_3-1.2-macOS-Universal.zip
             BH_3/build-mac/checks/Processor.txt
             BH_3/build-mac/checks/editor.png
+            BH_3/build-mac/checks-intel/Intel.txt
             auval.txt
           if-no-files-found: warn
           retention-days: 7

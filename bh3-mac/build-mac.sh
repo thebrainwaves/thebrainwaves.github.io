@@ -25,10 +25,12 @@ mkdir -p "$dest/Tests" "$dest/Source"
 for item in VST3/BH_3.vst3 AU/BH_3.component Standalone/BH_3.app; do
   p="$out/$item"
   plutil -lint "$p/Contents/Info.plist"
-  lipo -verify_arch arm64 x86_64 "$p/Contents/MacOS/BH_3"
+  lipo "$p/Contents/MacOS/BH_3" -archs
+  lipo "$p/Contents/MacOS/BH_3" -verify_arch arm64 x86_64
   codesign --force --sign - --timestamp=none "$p"
   codesign --verify --strict --verbose=2 "$p"
   ditto "$p" "$dest/$(basename "$p")"
+  codesign --verify --strict "$dest/$(basename "$p")"
 done
 cp "$build/checks/Processor.txt" "$dest/Tests/"
 cp -R "$root/Source/Pulse" "$dest/Source/"
