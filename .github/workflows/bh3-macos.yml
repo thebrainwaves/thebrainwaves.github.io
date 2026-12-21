@@ -1,0 +1,55 @@
+name: BH_3 macOS
+on:
+  push:
+    branches: [bh3-macos-1.2]
+    paths:
+      - 'bh3-mac/**'
+      - '.github/workflows/bh3-macos.yml'
+permissions:
+  contents: read
+jobs:
+  universal:
+    runs-on: macos-15
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            bh3
+            bh3-mac
+      - name: Prepare BH_3 source and presets
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo '8f1163ee6d002f659f626c90d6e561748c76713a9ba81d75fecb64884cf41d04  bh3/BH_3-1.2-Windows-x64.zip' | shasum -a 256 -c -
+          unzip -q bh3/BH_3-1.2-Windows-x64.zip 'BH_3/Source/*' 'BH_3/Presets/*' 'BH_3/BH_3 Play.als' 'BH_3/COPYING.txt'
+          cp bh3-mac/CMakeLists.txt bh3-mac/Editor.cpp BH_3/Source/Pulse/
+          cp bh3-mac/build-mac.sh BH_3/
+          if [[ -d /Applications/Xcode_16.4.app ]]; then
+            echo 'DEVELOPER_DIR=/Applications/Xcode_16.4.app/Contents/Developer' >> "$GITHUB_ENV"
+          fi
+      - name: Compile both architectures and run processor tests
+        run: bash BH_3/build-mac.sh
+      - name: Validate the AU in the temporary Mac account
+        shell: bash
+        run: |
+          set -eo pipefail
+          d="$HOME/Library/Audio/Plug-Ins/Components"
+          mkdir -p "$d"
+          ditto BH_3/build-mac/distribution/BH_3/BH_3.component "$d/BH_3.component"
+          /usr/bin/auval -v aumu Bh03 BrHz 2>&1 | tee auval.txt
+      - name: Save build and test results
+        if: always()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+        with:
+          name: BH_3-macOS-universal
+          path: |
+            BH_3/BH_3-1.2-macOS-Universal.zip
+            BH_3/build-mac/checks/Processor.txt
+            BH_3/build-mac/checks/editor.png
+            auval.txt
+          if-no-files-found: warn
+          retention-days: 7
+          compression-level: 0
+
